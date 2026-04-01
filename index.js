@@ -45,7 +45,7 @@ class VncMcpProxy {
                 description: tool.description,
                 // Since we're a proxy, we use a catch-all schema to pass arguments through
                 // the VNC client will perform the actual validation.
-                inputSchema: (tool.inputSchema || z.any()),
+                inputSchema: z.any(),
             }, async (args) => {
                 try {
                     const endpoint = `/${tool.name}`;
